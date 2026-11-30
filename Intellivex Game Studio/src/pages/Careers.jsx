@@ -9,6 +9,7 @@ import { useStudioCareers } from '../hooks/useStudioCareers'
 import searchIcon from '../assets/careers/search.svg'
 import readMoreArrow from '../assets/home/read-more-arrow.png'
 import PageLoader from '../components/PageLoader'
+import ApplicationForm from '../components/ApplicationForm'
 
 const PER_PAGE = 6
 const FIELD = 'h-14 rounded-[8px] border border-[#096363] bg-[#0d233a] font-lato text-[18px] text-white transition-colors duration-300 focus:border-cyan focus:outline-none sm:text-[19.5px]'
@@ -126,14 +127,14 @@ export default function Careers() {
             </ul>
           ) : (
             <div className="glass-card mt-[49px] grid min-h-[260px] place-content-center px-6 text-center">
-              <p className="font-display text-[22px] font-semibold">No roles match your search</p>
-              <button
+              <p className="font-display text-[22px] font-semibold">{allJobs.length ? 'No roles match your search' : 'No open roles right now'}</p>
+              {!!allJobs.length && <button
                 type="button"
                 onClick={() => update({ q: '', category: '', page: 1 })}
                 className="mx-auto mt-3 font-lato text-cyan underline-offset-4 hover:underline"
               >
                 Show all roles
-              </button>
+              </button>}
             </div>
           )}
         </div>
@@ -141,6 +142,7 @@ export default function Careers() {
         <Pagination current={current} pages={pages} onChange={(n) => update({ page: n })} className="mt-[30px]" />
       </section>
 
+      <ApplicationForm />
       <Partners />
       <CtaBanner />
     </>
