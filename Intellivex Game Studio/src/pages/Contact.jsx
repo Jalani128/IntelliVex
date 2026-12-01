@@ -21,6 +21,29 @@ function validate(v) {
   return e
 }
 
+/** A small nudge sideways on fields that failed, replayable on every submit (WAAPI, no state). */
+function shake(elements) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  elements.forEach((el) =>
+    el?.animate(
+      [{ transform: 'none' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(-3px)' }, { transform: 'none' }],
+      { duration: 360, easing: 'ease-out' },
+    ),
+  )
+}
+
+const Spinner = () => <span aria-hidden className="inline-block size-[1em] animate-spin rounded-full border-2 border-white/30 border-t-white align-[-0.125em]" />
+
+/** Success line with a check mark that draws itself in. */
+const Success = ({ children, className = '' }) => (
+  <span className={`check-pop inline-flex items-center gap-2 ${className}`}>
+    <svg viewBox="0 0 24 24" aria-hidden className="size-5 shrink-0 rounded-full bg-cyan/15 p-0.5 text-cyan">
+      <path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+    {children}
+  </span>
+)
+
 function Field({ name, label, error, as = 'input', children, ...props }) {
   const Tag = as
   return (
@@ -36,7 +59,7 @@ function Field({ name, label, error, as = 'input', children, ...props }) {
         {children}
       </Tag>
       {as === 'select' && <img src={chevron} alt="" aria-hidden className="pointer-events-none absolute top-[26px] right-6 h-2 w-4 -translate-y-1/2 rotate-180" />}
-      {error && <span id={`${name}-error`} className="mt-1.5 block px-2 font-lato text-[14px] text-[#ff8a8a]">{error}</span>}
+      {error && <span id={`${name}-error`} className="msg-in mt-1.5 block px-2 font-lato text-[14px] text-[#ff8a8a]">{error}</span>}
     </label>
   )
 }
@@ -61,8 +84,11 @@ function ConsultationForm({ contact }) {
     setSent(false); setSubmitError('')
     const found = validate(values)
     setErrors(found)
+    const form = e.currentTarget
+    const fieldsOf = (names) => names.map((n) => form.querySelector(`[name="${n}"]`))
     if (Object.keys(found).length) {
-      e.currentTarget.querySelector(`[name="${Object.keys(found)[0]}"]`)?.focus()
+      fieldsOf(Object.keys(found))[0]?.focus()
+      shake(fieldsOf(Object.keys(found)))
       return
     }
     setSending(true)
@@ -70,7 +96,10 @@ function ConsultationForm({ contact }) {
       const response = await fetch(`${STUDIO_API}/studio/inquiries`, { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(values) })
       const data = await response.json().catch(() => ({}))
       if (!response.ok) {
-        if (data.errors) setErrors(Object.fromEntries(Object.entries(data.errors).map(([key, messages]) => [key, messages[0]])))
+        if (data.errors) {
+          setErrors(Object.fromEntries(Object.entries(data.errors).map(([key, messages]) => [key, messages[0]])))
+          shake(fieldsOf(Object.keys(data.errors)))
+        }
         throw new Error(data.message || 'Unable to send your inquiry. Please try again.')
       }
       setValues(EMPTY); setSent(true)
@@ -101,14 +130,14 @@ function ConsultationForm({ contact }) {
       <button
         type="submit"
         disabled={sending}
-        className="mt-[27px] h-[59px] w-full rounded-[24px] bg-blue font-display text-[20px] font-bold shadow-[0_0_0_3.3px_rgba(255,255,255,0.1),inset_0_-3.3px_1.7px_rgba(0,0,0,0.25),inset_0_1.7px_0.8px_rgba(255,255,255,0.25)] transition-[filter] duration-300 hover:brightness-110 disabled:opacity-50 sm:text-[24px]"
+        className="mt-[27px] h-[59px] w-full rounded-[24px] bg-blue font-display text-[20px] font-bold shadow-[0_0_0_3.3px_rgba(255,255,255,0.1),inset_0_-3.3px_1.7px_rgba(0,0,0,0.25),inset_0_1.7px_0.8px_rgba(255,255,255,0.25)] transition-[filter,scale] duration-300 hover:brightness-110 enabled:active:scale-[0.98] enabled:active:duration-150 disabled:opacity-50 sm:text-[24px]"
       >
-        {sending ? 'Sending…' : contact.consultationButton}
+        {sending ? <span className="inline-flex items-center gap-3"><Spinner /> Sending…</span> : contact.consultationButton}
       </button>
       <p role="status" className="mt-4 text-center font-lato text-[16px] text-cyan empty:hidden">
-        {sent ? 'Your inquiry has been submitted successfully.' : ''}
+        {sent ? <Success>Your inquiry has been submitted successfully.</Success> : ''}
       </p>
-      {submitError && <p role="alert" className="mt-4 text-center font-lato text-[#ff8a8a]">{submitError}</p>}
+      {submitError && <p role="alert" className="msg-in mt-4 text-center font-lato text-[#ff8a8a]">{submitError}</p>}
     </form>
   )
 }
@@ -121,7 +150,10 @@ function Subscribe({ contact }) {
   const submit = async (e) => {
     e.preventDefault()
     setSuccess('')
-    if (!EMAIL_RE.test(email.trim())) return setError('Please enter a valid email.')
+    if (!EMAIL_RE.test(email.trim())) {
+      shake([e.currentTarget.querySelector('label')])
+      return setError('Please enter a valid email.')
+    }
     setError(''); setSending(true)
     try {
       const response = await fetch(`${STUDIO_API}/studio/subscribe`, { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email.trim() }) })
@@ -144,12 +176,12 @@ function Subscribe({ contact }) {
           aria-invalid={error ? 'true' : undefined}
           className="min-w-0 flex-1 bg-transparent font-display text-[16px] text-white placeholder:text-white focus:outline-none"
         />
-        <button type="submit" disabled={sending} className="h-[37px] w-[110px] shrink-0 rounded-[19px] bg-blue font-display text-[12px] font-bold shadow-[inset_0_-2.5px_1.3px_rgba(0,0,0,0.25),inset_0_1.3px_0.6px_rgba(255,255,255,0.25)] transition-[filter] duration-300 hover:brightness-110 disabled:opacity-50">
-          {sending ? 'Sending…' : contact.subscribeButton}
+        <button type="submit" disabled={sending} className="h-[37px] w-[110px] shrink-0 rounded-[19px] bg-blue font-display text-[12px] font-bold shadow-[inset_0_-2.5px_1.3px_rgba(0,0,0,0.25),inset_0_1.3px_0.6px_rgba(255,255,255,0.25)] transition-[filter,scale] duration-300 hover:brightness-110 enabled:active:scale-95 enabled:active:duration-150 disabled:opacity-50">
+          {sending ? <span className="inline-flex items-center gap-2"><Spinner /> Sending</span> : contact.subscribeButton}
         </button>
       </label>
-      {error && <p className="mt-1.5 px-4 font-lato text-[14px] text-[#ff8a8a]">{error}</p>}
-      {success && <p role="status" className="mt-1.5 px-4 font-lato text-[14px] text-cyan">{success}</p>}
+      {error && <p className="msg-in mt-1.5 px-4 font-lato text-[14px] text-[#ff8a8a]">{error}</p>}
+      {success && <p role="status" className="mt-1.5 px-4 font-lato text-[14px] text-cyan"><Success>{success}</Success></p>}
     </form>
   )
 }
@@ -163,9 +195,11 @@ export default function Contact() {
 
       <section className="container-studio pt-[59px] pb-24 lg:pb-[97px]">
         <div className="mx-auto grid max-w-[1061px] grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,550px)_421px] lg:justify-between">
-          <a data-reveal="zoom" href={contact.mapUrl} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-[6px] rounded-tr-[14px] border border-[#4458a6] transition-[border-color] duration-300 hover:border-cyan">
-            <img src={contact.image} alt="Studio location map (opens in a new tab)" className="aspect-[550/400] w-full object-cover object-[64%_center]" />
-          </a>
+          <div data-reveal="zoom">
+            <a href={contact.mapUrl} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-[6px] rounded-tr-[14px] border border-[#4458a6] transition-[border-color] duration-300 hover:border-cyan">
+              <img src={contact.image} alt="Studio location map (opens in a new tab)" className="aspect-[550/400] w-full object-cover object-[64%_center]" />
+            </a>
+          </div>
 
           <div>
             <h2 className="font-display text-[30px] font-semibold sm:text-[36px]">{contact.heading}</h2>

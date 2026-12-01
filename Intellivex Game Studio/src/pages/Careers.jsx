@@ -102,7 +102,7 @@ export default function Careers() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => update({ category: chip.value, page: 1 })}
-                    className={`inline-flex h-10 items-center gap-2 rounded-full border px-4 font-display text-[14px] font-medium tracking-[0.04em] transition-colors duration-300 ${
+                    className={`inline-flex h-10 items-center gap-2 rounded-full border px-4 font-display text-[14px] font-medium tracking-[0.04em] transition-[color,background-color,border-color,scale] duration-300 active:scale-95 active:duration-150 ${
                       active
                         ? 'border-blue bg-blue text-white shadow-[0_0_24px_0_rgba(3,105,250,0.5)]'
                         : 'border-[#096363] bg-[#0d233a] text-white/80 hover:border-cyan hover:text-white'
@@ -122,7 +122,7 @@ export default function Careers() {
 
         <div aria-live="polite">
           {shown.length ? (
-            <ul className="mt-[49px] grid gap-x-[25px] gap-y-[30px] md:grid-cols-2 lg:grid-cols-3">
+            <ul key={`${category}-${current}`} className="mt-[49px] grid gap-x-[25px] gap-y-[30px] md:grid-cols-2 lg:grid-cols-3">
               {shown.map((job, i) => <RevealItem key={job.slug} index={i}><JobCard job={job} /></RevealItem>)}
             </ul>
           ) : (
