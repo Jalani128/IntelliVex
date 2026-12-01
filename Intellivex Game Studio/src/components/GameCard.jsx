@@ -3,6 +3,7 @@ import platformPc from '../assets/home/platform-pc.png'
 import platformMobile from '../assets/home/platform-mobile.png'
 import platformConsole from '../assets/home/platform-console.png'
 import sparkle from '../assets/home/arrow.svg'
+import { useTilt } from '../lib/motion'
 
 const PLATFORM_ICONS = { pc: platformPc, mobile: platformMobile, console: platformConsole }
 const PLATFORM_LABELS = { pc: 'PC', mobile: 'Mobile', console: 'Console' }
@@ -19,14 +20,21 @@ export function PlatformIcons({ platforms }) {
   )
 }
 
-/** Game poster; on hover it lifts and a "Learn more" bar rises in (Figma "Metro Life" state). */
+/**
+ * Game poster; on hover it lifts and a "Learn more" bar rises in (Figma "Metro Life" state).
+ * With a mouse it also tilts toward the pointer under a moving light spot (lib/motion.js).
+ */
 export default function GameCard({ game }) {
+  const { card, shine, handlers } = useTilt()
   return (
     <Link
       to={`/games/${game.slug}`}
+      {...handlers}
       className="game-card group relative block h-[531px] rounded-[8px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan"
     >
+      <div ref={card} className="absolute inset-0">
       <div className="game-poster absolute inset-0 overflow-hidden rounded-[8px] border border-cyan group-hover:-translate-y-6 group-hover:border-transparent group-focus-visible:-translate-y-6">
+        <span ref={shine} aria-hidden className="pointer-events-none absolute inset-0 z-10 opacity-0 mix-blend-screen transition-opacity duration-300" />
         <img
           src={game.image}
           alt=""
@@ -48,6 +56,7 @@ export default function GameCard({ game }) {
       >
         Learn more <img src={sparkle} alt="" className="size-3.5" />
       </span>
+      </div>
     </Link>
   )
 }

@@ -9,7 +9,7 @@
     transition: transform 450ms var(--ease-out-soft), box-shadow 450ms ease, border-color 450ms ease;
   }
   .animated-editorial-card:active { transform: scale(0.985); }
-  .game-poster { transition: transform 500ms var(--ease-out-soft), box-shadow 500ms ease, border-color 500ms ease; }
+  .game-poster { transition: transform 500ms var(--ease-out-soft), translate 500ms var(--ease-out-soft), box-shadow 500ms ease, border-color 500ms ease; }
   .game-card:active .game-poster { transform: scale(0.985); }
   @media (hover: hover) {
     .animated-editorial-card:hover, .animated-editorial-card:focus-within {

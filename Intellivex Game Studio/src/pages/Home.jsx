@@ -27,6 +27,7 @@ import play from '../assets/home/play.png'
 import navBase from '../assets/home/nav-base.png'
 import navArrow from '../assets/home/nav-arrow.svg'
 import readMoreArrow from '../assets/home/read-more-arrow.png'
+import { CountUp, useParallax } from '../lib/motion'
 
 export default function Home() {
   const page = useStudioHome()
@@ -103,6 +104,7 @@ function FeaturedGames({ page }) {
 /* ---------- Studio intro ("We Build Extraordinary Worlds") ---------- */
 
 function StudioIntro({ page }) {
+  const island = useParallax(-0.12)
   return (
     <section className="relative overflow-hidden py-16 lg:py-[48px]">
       <div className="container-studio relative grid items-center lg:grid-cols-[1fr_auto] lg:min-h-[612px]">
@@ -130,6 +132,7 @@ function StudioIntro({ page }) {
         </div>
 
         <img
+          ref={island}
           src={page.image('world', world)}
           alt="A floating island world from an IntelliVex game"
           loading="lazy"
@@ -188,6 +191,7 @@ function CarouselArrow({ direction, onClick }) {
 function BehindTheScenes({ page }) {
   // One studio video for now; the arrows will page through more once the CMS supplies them.
   const [slide, setSlide] = useState(0)
+  const car = useParallax(0.1)
   const videos = [page.image('behind_video', btsVideo)]
   const go = (step) => setSlide((s) => (s + step + videos.length) % videos.length)
 
@@ -212,7 +216,7 @@ function BehindTheScenes({ page }) {
           </div>
 
           {/* Car — sits between the cards on wide screens */}
-          <img src={page.image('behind_car', btsCar)} alt="" aria-hidden loading="lazy" className="hidden self-end lg:mb-[-80px] lg:ml-[-96px] lg:block lg:w-[504px] lg:max-w-none" />
+          <img ref={car} src={page.image('behind_car', btsCar)} alt="" aria-hidden loading="lazy" className="hidden self-end lg:mb-[-80px] lg:ml-[-96px] lg:block lg:w-[504px] lg:max-w-none" />
 
           {/* Stats */}
           <div data-reveal style={{ '--reveal-delay': '150ms' }} className="glass-card py-[42px] pr-4 pl-[43px] lg:h-[436px]">
@@ -220,7 +224,7 @@ function BehindTheScenes({ page }) {
               {STATS.map((s, i) => (
                 <div key={s.label} className="flex flex-col-reverse">
                   <dt className="mt-1.5 font-display text-[16px] leading-[1.02] font-medium sm:text-[18px]">{page.text(`stat_${i}_label`, s.label)}</dt>
-                  <dd className="text-stat font-display text-[36px] leading-[1.02] font-bold">{page.text(`stat_${i}_value`, s.value)}</dd>
+                  <dd className="text-stat font-display text-[36px] leading-[1.02] font-bold"><CountUp value={page.text(`stat_${i}_value`, s.value)} /></dd>
                 </div>
               ))}
             </dl>
