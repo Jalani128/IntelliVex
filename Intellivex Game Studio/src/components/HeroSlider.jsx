@@ -25,28 +25,45 @@ export default function HeroSlider({ slides, page }) {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
 
-  // With a mouse, the artwork drifts up to 14px against the pointer for depth.
+  // With a mouse, the artwork drifts up to 14px against the pointer and the characters lean toward
+  // it by depth. One rAF loop eases toward the pointer (frame-rate independent), so fast moves glide
+  // instead of restarting a CSS transition on every event; it stops once settled.
   const section = useRef(null)
   const frame = useRef(0)
-  const hovering = useRef(false)
+  const target = useRef({ x: 0, y: 0 })
+  const current = useRef({ x: 0, y: 0 })
+  const last = useRef(0)
+  const tick = (now) => {
+    const dt = Math.min(64, now - (last.current || now))
+    last.current = now
+    const t = target.current
+    const c = current.current
+    const k = 1 - Math.exp(-dt / 140)
+    c.x += (t.x - c.x) * k
+    c.y += (t.y - c.y) * k
+    const settled = Math.abs(t.x - c.x) < 0.05 && Math.abs(t.y - c.y) < 0.05
+    if (settled) Object.assign(c, t)
+    const root = section.current
+    if (root) {
+      root.querySelectorAll('.hero-art').forEach((el) => (el.style.translate = `${c.x.toFixed(2)}px ${c.y.toFixed(2)}px`))
+      root.querySelectorAll('[data-depth]').forEach((el) => {
+        const d = Number(el.dataset.depth)
+        el.style.translate = `${(-c.x * d).toFixed(2)}px ${(-c.y * d * 0.5).toFixed(2)}px`
+      })
+    }
+    frame.current = settled ? 0 : requestAnimationFrame(tick)
+  }
+  const moveTo = (x, y) => {
+    target.current = { x, y }
+    if (!frame.current) { last.current = 0; frame.current = requestAnimationFrame(tick) }
+  }
   const onPointerMove = (e) => {
     if (!hasFinePointer() || prefersReducedMotion()) return
-    hovering.current = true
-    const { clientX, clientY } = e
-    cancelAnimationFrame(frame.current)
-    frame.current = requestAnimationFrame(() => {
-      const r = section.current?.getBoundingClientRect()
-      if (!r || !hovering.current) return
-      const x = ((clientX - r.left) / r.width - 0.5) * -28
-      const y = ((clientY - r.top) / r.height - 0.5) * -28
-      section.current.querySelectorAll('.hero-art').forEach((el) => (el.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`))
-    })
+    const r = section.current?.getBoundingClientRect()
+    if (!r) return
+    moveTo(((e.clientX - r.left) / r.width - 0.5) * -28, ((e.clientY - r.top) / r.height - 0.5) * -28)
   }
-  const onPointerLeave = () => {
-    hovering.current = false
-    cancelAnimationFrame(frame.current)
-    section.current?.querySelectorAll('.hero-art').forEach((el) => (el.style.translate = ''))
-  }
+  const onPointerLeave = () => moveTo(0, 0)
   useEffect(() => () => cancelAnimationFrame(frame.current), [])
 
   useEffect(() => {
@@ -82,14 +99,17 @@ export default function HeroSlider({ slides, page }) {
           >
             {/* Artwork fades into the page at the bottom (Figma mask: solid to 81%, gone by 97%). */}
             {/* Drawn 16px past each edge so the pointer drift never shows a gap. */}
-            <div className="hero-art absolute -inset-4 transition-[translate] duration-700 ease-[var(--ease-out-soft)]">
+            <div className="hero-art absolute -inset-4">
               <img
                 src={slide.image}
                 alt=""
                 fetchpriority={i === 0 ? 'high' : 'low'}
-                className={`absolute inset-0 size-full object-cover transition-transform duration-[7000ms] ease-out [mask-image:linear-gradient(to_bottom,#000_81%,transparent_97%)] ${active ? 'scale-100' : 'scale-105'} ${slide.align === 'left' ? 'object-[70%_50%]' : slide.align === 'right' ? 'object-[30%_50%]' : 'object-center'}`}
+                className={`absolute inset-0 size-full object-cover transition-transform duration-[7000ms] ease-out [mask-image:linear-gradient(to_bottom,#000_81%,transparent_97%)] ${active ? 'scale-100' : 'scale-105'} ${
+                  slide.characters ? 'object-center' : slide.align === 'left' ? 'object-[70%_50%]' : slide.align === 'right' ? 'object-[30%_50%]' : 'object-center'
+                }`}
               />
             </div>
+            {slide.characters && <CharacterStage characters={slide.characters} active={active} />}
             {/* Keeps the copy readable on small screens, where it sits over the art. */}
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-transparent lg:hidden" />
 
@@ -133,5 +153,60 @@ export default function HeroSlider({ slides, page }) {
         ))}
       </div>
     </section>
+  )
+}
+
+// Entrances glide in on a long expo-out; exits leave quickly so the next slide owns the motion.
+const IN = 'duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)]'
+const OUT = 'duration-500 ease-[cubic-bezier(0.7,0,0.84,0)]'
+
+/**
+ * Cutout characters over a slowly turning neon ring: each glides in from its side (450ms, then
+ * 160ms apart) as its slide becomes active, bobs while shown, and drifts with the pointer by depth.
+ */
+function CharacterStage({ characters, active }) {
+  return (
+    <>
+      <div aria-hidden className="absolute inset-0 hidden bg-gradient-to-r from-ink/70 via-ink/20 to-transparent lg:block" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[79px] bottom-[40%] max-lg:opacity-55 lg:bottom-0 lg:left-auto lg:w-[60%] lg:[mask-image:linear-gradient(to_bottom,#000_86%,transparent_99%)]">
+        <div className={`absolute top-1/2 left-1/2 aspect-square w-[min(92%,600px)] -translate-x-1/2 -translate-y-1/2 transition-[opacity,scale,rotate] will-change-[opacity,scale,rotate] ${active ? `${IN} scale-100 rotate-0 opacity-100 delay-200` : `${OUT} scale-75 -rotate-45 opacity-0`}`}>
+          <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(7,249,251,0.26),rgba(3,105,250,0.12)_45%,transparent_68%)]" />
+          <svg viewBox="0 0 200 200" className="hero-ring absolute inset-0 size-full">
+            <circle cx="100" cy="100" r="97" fill="none" stroke="#07f9fb" strokeOpacity="0.55" strokeWidth="0.6" strokeDasharray="1.5 5" />
+            <circle cx="100" cy="100" r="90" fill="none" stroke="#07f9fb" strokeOpacity="0.2" strokeWidth="0.4" />
+          </svg>
+          <svg viewBox="0 0 200 200" className="hero-ring-reverse absolute inset-[9%] size-[82%]">
+            <circle cx="100" cy="100" r="96" fill="none" stroke="#0369fa" strokeOpacity="0.7" strokeWidth="2" strokeLinecap="round" strokeDasharray="70 40 18 40" />
+          </svg>
+        </div>
+
+        {characters.map((c, n) => {
+          const bob = { animationDelay: `${-n * 2.4}s`, '--float': `${c.float ?? 12}px` }
+          const paused = active ? '' : '[animation-play-state:paused]'
+          return (
+            <div key={n} className="absolute" style={c.box}>
+              <div
+                style={{ transitionDelay: active ? `${450 + n * 160}ms` : '0ms' }}
+                className={`relative h-full transition-[opacity,translate,scale] will-change-[opacity,translate,scale] motion-reduce:translate-x-0 motion-reduce:scale-100 ${
+                  active ? `${IN} translate-x-0 scale-100 opacity-100` : `${OUT} ${c.from === 'left' ? '-translate-x-[45%]' : 'translate-x-[45%]'} scale-[0.94] opacity-0`
+                }`}
+              >
+                <div data-depth={c.depth} className="relative h-full will-change-[translate]">
+                  {/* Contact shadow: a soft gradient, not a filter, that tightens as the figure rises. */}
+                  {c.ground && <span aria-hidden style={bob} className={`hero-shadow absolute -bottom-[3%] left-[12%] h-[7%] w-[76%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(0,0,0,0.6),transparent)] ${paused}`} />}
+                  <img
+                    src={c.src}
+                    alt=""
+                    decoding="async"
+                    style={bob}
+                    className={`hero-float relative ${c.box.width ? 'w-full' : 'h-full w-auto max-w-none'} ${paused}`}
+                  />
+                </div>
+              </div>
+            </div>
+          )
+        })}
+      </div>
+    </>
   )
 }
