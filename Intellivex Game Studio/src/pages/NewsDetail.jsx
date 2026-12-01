@@ -22,6 +22,7 @@ export default function NewsDetail() {
       <div className="container-studio grid gap-12 pt-[66px] pb-24 lg:grid-cols-[844fr_405fr] lg:gap-5 lg:pb-[120px]">
         <article>
           <img
+            data-reveal="zoom"
             src={post.image}
             alt=""
             fetchpriority="high"
@@ -37,7 +38,7 @@ export default function NewsDetail() {
           ))}
         </article>
 
-        <aside aria-labelledby="recent-title" className="glass-card glass-card-cyan h-fit px-6 pt-[37px] sm:px-[41px] pb-9 lg:min-h-[565px]">
+        <aside data-reveal style={{ '--reveal-delay': '120ms' }} aria-labelledby="recent-title" className="glass-card glass-card-cyan h-fit px-6 pt-[37px] sm:px-[41px] pb-9 lg:min-h-[565px]">
           <h2 id="recent-title" className="font-display text-[24px] leading-[1.02] font-semibold tracking-[0.06em]">Recent Posts</h2>
           <ul className="mt-[31px] space-y-8">
             {recent.map((n) => (

@@ -1,0 +1,41 @@
+/* Site-wide motion (phase 1). Entrances use --ease-out-soft; reduced motion keeps
+   the fades and drops the movement. */
+
+/* ---------- Scroll reveal (lib/reveal.js) ---------- */
+.reveal-ready [data-reveal] {
+  transition:
+    opacity 700ms var(--ease-out-soft) var(--reveal-delay, 0ms),
+    transform 700ms var(--ease-out-soft) var(--reveal-delay, 0ms);
+}
+.reveal-ready [data-reveal]:not([data-revealed]) { opacity: 0; transform: translateY(24px); }
+.reveal-ready [data-reveal='fade']:not([data-revealed]) { transform: none; }
+.reveal-ready [data-reveal='zoom']:not([data-revealed]) { transform: scale(0.96); }
+
+/* ---------- Page change: the new page rises in ---------- */
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.page-enter { animation: page-enter 450ms var(--ease-out-soft) both; }
+
+/* ---------- Inner-page banner ---------- */
+@keyframes banner-title {
+  from { opacity: 0; transform: translateY(14px); filter: blur(10px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes banner-bg {
+  from { opacity: 0.4; transform: scale(1.06); }
+  to { opacity: 1; transform: none; }
+}
+.banner-bg { animation: banner-bg 1200ms var(--ease-out-soft) both; }
+.banner-title { animation: banner-title 800ms var(--ease-out-soft) both; }
+.banner-crumbs { animation: banner-title 700ms var(--ease-out-soft) 200ms both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready [data-reveal] { transition: opacity 300ms ease var(--reveal-delay, 0ms); }
+  .reveal-ready [data-reveal]:not([data-revealed]) { transform: none; }
+
+  @keyframes fade-only { from { opacity: 0; } to { opacity: 1; } }
+  .page-enter, .banner-title, .banner-crumbs { animation: fade-only 300ms ease both; }
+  .banner-bg { animation: none; }
+}

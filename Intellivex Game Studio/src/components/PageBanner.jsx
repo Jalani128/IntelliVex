@@ -17,10 +17,10 @@ export default function PageBanner({ title, trail = [] }) {
         alt=""
         aria-hidden
         fetchpriority="high"
-        className="absolute inset-x-0 top-0 -z-10 h-[350px] w-full object-cover [mask-image:linear-gradient(to_bottom,#000_199px,transparent_234px)]"
+        className="banner-bg absolute inset-x-0 top-0 -z-10 h-[350px] w-full object-cover [mask-image:linear-gradient(to_bottom,#000_199px,transparent_234px)]"
       />
-      <h1 className="font-display text-[28px] leading-[1.02] font-bold uppercase sm:text-[36px]">{title}</h1>
-      <nav aria-label="Breadcrumb" className="mt-2.5">
+      <h1 className="banner-title font-display text-[28px] leading-[1.02] font-bold uppercase sm:text-[36px]">{title}</h1>
+      <nav aria-label="Breadcrumb" className="banner-crumbs mt-2.5">
         <ol className="flex flex-wrap items-center justify-center gap-x-3 font-display text-[14px] leading-[1.02] tracking-[0.06em] uppercase sm:text-[16px]">
           {crumbs.map((c, i) => {
             const last = i === crumbs.length - 1

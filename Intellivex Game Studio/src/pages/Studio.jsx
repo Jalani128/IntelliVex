@@ -28,8 +28,8 @@ export default function Studio() {
 function Heading({ eyebrow, children, center = false, id }) {
   return (
     <div className={center ? 'text-center' : ''}>
-      <p className="font-display text-[18px] tracking-[0.06em] text-cyan sm:text-[20px]">{eyebrow}</p>
-      <h2 id={id} className="mt-2 font-display text-[28px] leading-[1.02] font-semibold tracking-[0.06em] sm:text-[36px]">{children}</h2>
+      <p data-reveal className="font-display text-[18px] tracking-[0.06em] text-cyan sm:text-[20px]">{eyebrow}</p>
+      <h2 id={id} data-reveal style={{ '--reveal-delay': '90ms' }} className="mt-2 font-display text-[28px] leading-[1.02] font-semibold tracking-[0.06em] sm:text-[36px]">{children}</h2>
     </div>
   )
 }
@@ -62,6 +62,7 @@ function About({ about }) {
         <p className="font-lato text-[17px] leading-[1.4] sm:text-[20px]">{about.text}</p>
       </div>
       <img
+        data-reveal="zoom"
         src={about.photo}
         alt="A player at a gaming desk with two curved monitors"
         className="mt-10 aspect-[1269/736] w-full rounded-[8px] border border-cyan object-cover lg:mt-[53px]"
@@ -75,8 +76,8 @@ function About({ about }) {
 function VisionMission({ items }) {
   return (
     <section className="container-studio mt-[46px] grid gap-[57px] gap-y-6 md:grid-cols-2">
-      {items.map((item) => (
-        <div key={item.title} className="glass-card glass-card-cyan rounded-[8px] px-8 py-8 sm:px-[57px] sm:pt-10 sm:pb-11">
+      {items.map((item, i) => (
+        <div key={item.title} data-reveal style={{ '--reveal-delay': `${i * 120}ms` }} className="glass-card glass-card-cyan rounded-[8px] px-8 py-8 sm:px-[57px] sm:pt-10 sm:pb-11">
           <h2 className="font-display text-[28px] leading-[1.02] font-semibold tracking-[0.06em] sm:text-[36px]">{item.title}</h2>
           <p className="mt-4 font-lato text-[17px] leading-[1.4] sm:text-[20px]">{item.text}</p>
         </div>

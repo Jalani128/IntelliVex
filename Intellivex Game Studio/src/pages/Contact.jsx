@@ -79,7 +79,7 @@ function ConsultationForm({ contact }) {
   }
 
   return (
-    <form onSubmit={submit} noValidate aria-labelledby="consult-title" className="glass-card glass-card-cyan mx-auto mt-16 max-w-[1061px] px-5 pt-10 pb-10 sm:px-[47px] sm:pt-[47px] sm:pb-14 lg:mt-[97px]">
+    <form onSubmit={submit} noValidate aria-labelledby="consult-title" data-reveal className="glass-card glass-card-cyan mx-auto mt-16 max-w-[1061px] px-5 pt-10 pb-10 sm:px-[47px] sm:pt-[47px] sm:pb-14 lg:mt-[97px]">
       <h2 id="consult-title" className="text-center font-display text-[26px] leading-[1.42] font-semibold sm:text-[32px]">{contact.consultationHeading}</h2>
       <div className="mt-8 grid gap-x-16 gap-y-[26px] md:grid-cols-2">
         <Field name="full_name" label={contact.labels.name} placeholder={contact.labels.name} autoComplete="name" error={errors.full_name} {...bind('full_name')} />
@@ -163,7 +163,7 @@ export default function Contact() {
 
       <section className="container-studio pt-[59px] pb-24 lg:pb-[97px]">
         <div className="mx-auto grid max-w-[1061px] grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,550px)_421px] lg:justify-between">
-          <a href={contact.mapUrl} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-[6px] rounded-tr-[14px] border border-[#4458a6] transition-[border-color] duration-300 hover:border-cyan">
+          <a data-reveal="zoom" href={contact.mapUrl} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-[6px] rounded-tr-[14px] border border-[#4458a6] transition-[border-color] duration-300 hover:border-cyan">
             <img src={contact.image} alt="Studio location map (opens in a new tab)" className="aspect-[550/400] w-full object-cover object-[64%_center]" />
           </a>
 

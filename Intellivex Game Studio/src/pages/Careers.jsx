@@ -65,11 +65,11 @@ export default function Careers() {
       <PageBanner title="Careers" trail={[{ label: 'Careers' }]} />
 
       <section className="container-studio pt-[66px] pb-24 lg:pb-[97px]" aria-labelledby="jobs-title">
-        <p className="font-display text-[20px] tracking-[0.06em] text-cyan sm:text-[24px]">Open Roles</p>
-        <h2 id="jobs-title" className="mt-2 font-display text-[28px] leading-[1.02] font-semibold tracking-[0.06em] sm:text-[36px]">Now Hiring</h2>
+        <p data-reveal className="font-display text-[20px] tracking-[0.06em] text-cyan sm:text-[24px]">Open Roles</p>
+        <h2 id="jobs-title" data-reveal style={{ '--reveal-delay': '90ms' }} className="mt-2 font-display text-[28px] leading-[1.02] font-semibold tracking-[0.06em] sm:text-[36px]">Now Hiring</h2>
 
         {/* Filters apply as you type or tap; the URL keeps them so results can be shared. */}
-        <form onSubmit={(e) => e.preventDefault()} role="search" className="glass-card glass-card-cyan mt-[50px] p-4 sm:p-6">
+        <form data-reveal style={{ '--reveal-delay': '150ms' }} onSubmit={(e) => e.preventDefault()} role="search" className="glass-card glass-card-cyan mt-[50px] p-4 sm:p-6">
           <label className="relative block">
             <span className="sr-only">Search roles</span>
             <img src={searchIcon} alt="" aria-hidden className="pointer-events-none absolute top-1/2 left-[22px] size-5 -translate-y-1/2" />

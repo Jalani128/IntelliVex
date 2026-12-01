@@ -23,7 +23,7 @@ export default function GameDetail() {
       <article className="container-studio pt-[68px] pb-24 lg:pb-[97px]">
         {/* Picture + stats */}
         <div className="grid gap-5 lg:grid-cols-[844fr_405fr]">
-          <div className="overflow-hidden rounded-[8px] border border-cyan">
+          <div data-reveal="zoom" className="overflow-hidden rounded-[8px] border border-cyan">
             <img
               src={game.image}
               alt={`${game.title} artwork`}
@@ -33,7 +33,7 @@ export default function GameDetail() {
             />
           </div>
 
-          <aside className="glass-card glass-card-cyan flex flex-col px-[47px] pt-[47px] pb-10" aria-label="Game stats">
+          <aside data-reveal style={{ '--reveal-delay': '120ms' }} className="glass-card glass-card-cyan flex flex-col px-[47px] pt-[47px] pb-10" aria-label="Game stats">
             <PlatformIcons platforms={game.platforms} />
             <dl className="mt-[50px] space-y-[34px]">
               <div className="flex flex-col-reverse">

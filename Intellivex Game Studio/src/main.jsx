@@ -7,6 +7,10 @@ import { StudioNewsProvider } from './hooks/useStudioNews'
 import { StudioCareersProvider } from './hooks/useStudioCareers'
 import './styles/index.css'
 import './styles/card-motion.css'
+import './styles/motion.css'
+import { startReveal } from './lib/reveal'
+
+startReveal()
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

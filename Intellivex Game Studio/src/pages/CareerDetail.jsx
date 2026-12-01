@@ -54,7 +54,7 @@ export default function CareerDetail() {
           </section>
         </div>
 
-        <aside aria-label="Role details" className="glass-card glass-card-cyan h-fit px-8 pt-[37px] sm:px-[66px] pb-9 lg:min-h-[581px]">
+        <aside data-reveal style={{ '--reveal-delay': '120ms' }} aria-label="Role details" className="glass-card glass-card-cyan h-fit px-8 pt-[37px] sm:px-[66px] pb-9 lg:min-h-[581px]">
           <dl className="space-y-5">
             {job.facts.map((f) => (
               <div key={f.label}>

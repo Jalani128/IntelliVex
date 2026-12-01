@@ -12,7 +12,7 @@ const SIZES = {
  * `to` is a site path (router link); `href` an outside or hash link. `icon={false}` drops the sparkle.
  */
 export default function Button({ to, href, children, size = 'md', icon = true, className = '', ...rest }) {
-  const cls = `group/btn relative isolate inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[24.42px] bg-blue font-display font-semibold whitespace-nowrap text-white uppercase shadow-[0_0_149px_0_#0369fa,0_0_0.8px_3.3px_rgba(255,255,255,0.1)] transition-[transform,filter] duration-300 ease-[var(--ease-out-soft)] hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan active:translate-y-0 ${SIZES[size]} ${className}`
+  const cls = `group/btn relative isolate inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[24.42px] bg-blue font-display font-semibold whitespace-nowrap text-white uppercase shadow-[0_0_149px_0_#0369fa,0_0_0.8px_3.3px_rgba(255,255,255,0.1)] transition-[translate,scale,filter] duration-300 ease-[var(--ease-out-soft)] hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan active:translate-y-0 active:scale-[0.97] active:duration-150 ${SIZES[size]} ${className}`
   const inner = (
     <>
       <span aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-size-[256px_256px] opacity-[0.07] mix-blend-overlay" style={{ backgroundImage: `url(${noise})` }} />
