@@ -1,7 +1,7 @@
-import RevealItem from '../components/RevealItem'
 import { useSearchParams } from 'react-router-dom'
 import CtaBanner from '../components/CtaBanner'
 import GameCard from '../components/GameCard'
+import DealList from '../components/DealList'
 import PageBanner from '../components/PageBanner'
 import Partners from '../components/Partners'
 import { GAME_CATEGORIES } from '../data/games'
@@ -52,11 +52,9 @@ export default function Games() {
         <div aria-live="polite">
           <h2 className="sr-only">{activeLabel}</h2>
           {games.length ? (
-            <ul key={active} className="grid gap-x-[31px] gap-y-12 pb-10 sm:grid-cols-2 sm:gap-y-[74px] xl:grid-cols-3">
-              {games.map((game, i) => (
-                <RevealItem key={game.slug} index={i}><GameCard game={game} /></RevealItem>
-              ))}
-            </ul>
+            <DealList key={active} className="grid gap-x-[31px] gap-y-12 pb-10 sm:grid-cols-2 sm:gap-y-[74px] xl:grid-cols-3">
+              {games.map((game) => <li key={game.slug}><GameCard game={game} /></li>)}
+            </DealList>
           ) : (
             <div className="glass-card grid min-h-[300px] place-content-center px-6 text-center">
               <p className="font-display text-[22px] font-semibold">No {activeLabel.toLowerCase()} yet</p>
