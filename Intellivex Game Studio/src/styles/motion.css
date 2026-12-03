@@ -112,3 +112,7 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-ring, .hero-ring-reverse, .hero-float, .hero-shadow { animation: none; }
 }
+
+/* ---------- Game card rows waiting to be dealt (components/DealList.jsx) ---------- */
+.deal-pending { opacity: 0; }
+.deal-pending:focus-within { opacity: 1; }

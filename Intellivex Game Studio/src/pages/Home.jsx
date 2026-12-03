@@ -7,6 +7,7 @@ import { useStudioHome } from '../hooks/useStudioHome'
 import { useStudioNews } from '../hooks/useStudioNews'
 import CtaBanner from '../components/CtaBanner'
 import GameCard from '../components/GameCard'
+import DealList from '../components/DealList'
 import HeroSlider from '../components/HeroSlider'
 import Partners from '../components/Partners'
 import SectionHeading from '../components/SectionHeading'
@@ -92,11 +93,9 @@ function FeaturedGames({ page }) {
         <SectionHeading eyebrow={page.text('games_eyebrow', 'Featured Games')} title={page.text('games_title', 'Bring Imagination to Life')} />
         <Button to="/games">{page.text('games_button', 'View all games')}</Button>
       </div>
-      <ul className="mt-12 grid gap-x-[31px] gap-y-12 sm:grid-cols-2 sm:gap-y-20 lg:mt-[104px] lg:grid-cols-4">
-        {games.map((game, i) => (
-          <RevealItem key={game.slug} index={i}><GameCard game={game} /></RevealItem>
-        ))}
-      </ul>
+      <DealList className="mt-12 grid gap-x-[31px] gap-y-12 sm:grid-cols-2 sm:gap-y-20 lg:mt-[104px] lg:grid-cols-4">
+        {games.map((game) => <li key={game.slug}><GameCard game={game} /></li>)}
+      </DealList>
     </section>
   )
 }
