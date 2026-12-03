@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router-dom'
 import CtaBanner from '../components/CtaBanner'
-import GameCard from '../components/GameCard'
+import SlantGameCard from '../components/SlantGameCard'
 import DealList from '../components/DealList'
 import PageBanner from '../components/PageBanner'
 import Partners from '../components/Partners'
@@ -31,29 +31,37 @@ export default function Games() {
 
       <section className="container-studio grid gap-10 pt-[34px] pb-24 lg:grid-cols-[296px_1fr] lg:gap-[31px] lg:pb-[97px]">
         {/* Categories */}
-        <aside data-reveal="left" className="glass-card glass-card-cyan h-fit min-w-0 p-4 lg:px-[18px] lg:pt-[22px] lg:pb-[21px]">
-          <h2 className="px-0.5 font-inter text-[20px]">Categories</h2>
-          <ul className="mt-3.5 flex gap-3 overflow-x-auto pb-1 [scrollbar-width:none] lg:flex-col lg:overflow-visible lg:pb-0">
-            {GAME_CATEGORIES.map((c) => {
-              const on = c.key === active
-              return (
-                <li key={c.key} className="shrink-0 lg:shrink">
-                  <button type="button" onClick={() => choose(c.key)} aria-pressed={on} className={`${ROW} ${on ? ROW_ACTIVE : ROW_IDLE}`}>
-                    <img src={c.icon} alt="" aria-hidden className="size-[24px] shrink-0 object-contain" />
-                    {c.label}
-                  </button>
-                </li>
-              )
-            })}
-          </ul>
+        <aside data-reveal="left" className="h-fit min-w-0">
+          {/* Leans at the game cards' angle (about 7deg), text included. */}
+          <div className="glass-card glass-card-cyan -skew-x-[7deg] p-4 lg:px-[18px] lg:pt-[22px] lg:pb-[21px]">
+            <h2 className="px-0.5 font-inter text-[20px]">Categories</h2>
+            <ul className="mt-3.5 flex gap-3 overflow-x-auto pb-1 [scrollbar-width:none] lg:flex-col lg:overflow-visible lg:pb-0">
+              {GAME_CATEGORIES.map((c) => {
+                const on = c.key === active
+                return (
+                  <li key={c.key} className="shrink-0 lg:shrink">
+                    <button type="button" onClick={() => choose(c.key)} aria-pressed={on} className={`${ROW} ${on ? ROW_ACTIVE : ROW_IDLE}`}>
+                      <img src={c.icon} alt="" aria-hidden className="size-[24px] shrink-0 object-contain" />
+                      {c.label}
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
         </aside>
 
         {/* Games */}
         <div aria-live="polite">
           <h2 className="sr-only">{activeLabel}</h2>
           {games.length ? (
-            <DealList key={active} className="grid gap-x-[31px] gap-y-12 pb-10 sm:grid-cols-2 sm:gap-y-[74px] xl:grid-cols-3">
-              {games.map((game) => <li key={game.slug}><GameCard game={game} /></li>)}
+            <DealList key={active} className="grid gap-x-[31px] gap-y-12 pb-10 sm:grid-cols-2 sm:gap-y-16 xl:grid-cols-3 sm:px-[7.5%] xl:px-[5%]">
+              {games.map((game) => (
+                <li key={game.slug}>
+                  {/* Widened past its column so slanted neighbours interlock with a slim gap; the list's side padding keeps the outer cards in bounds. */}
+                  <div className="sm:-mx-[15%]"><SlantGameCard game={game} slant={18} className="h-[520px] sm:h-[560px]" /></div>
+                </li>
+              ))}
             </DealList>
           ) : (
             <div className="glass-card grid min-h-[300px] place-content-center px-6 text-center">
