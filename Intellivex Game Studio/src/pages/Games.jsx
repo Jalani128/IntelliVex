@@ -31,7 +31,7 @@ export default function Games() {
 
       <section className="container-studio grid gap-10 pt-[34px] pb-24 lg:grid-cols-[296px_1fr] lg:gap-[31px] lg:pb-[97px]">
         {/* Categories */}
-        <aside data-reveal className="glass-card glass-card-cyan h-fit min-w-0 p-4 lg:px-[18px] lg:pt-[22px] lg:pb-[21px]">
+        <aside data-reveal="left" className="glass-card glass-card-cyan h-fit min-w-0 p-4 lg:px-[18px] lg:pt-[22px] lg:pb-[21px]">
           <h2 className="px-0.5 font-inter text-[20px]">Categories</h2>
           <ul className="mt-3.5 flex gap-3 overflow-x-auto pb-1 [scrollbar-width:none] lg:flex-col lg:overflow-visible lg:pb-0">
             {GAME_CATEGORIES.map((c) => {

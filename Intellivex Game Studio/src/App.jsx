@@ -30,8 +30,9 @@ export default function App() {
     <>
       <ScrollToTop />
       <Header />
-      {/* Keyed by path so each new page plays the page-enter animation (styles/motion.css). */}
-      <main key={pathname} className="page-enter pt-[79px]">
+      {/* Keyed by path so each new page plays the page-enter animation (styles/motion.css);
+          overflow-x-clip keeps sideways scroll reveals from widening the page on mobile. */}
+      <main key={pathname} className="page-enter overflow-x-clip pt-[79px]">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/games" element={<Games />} />

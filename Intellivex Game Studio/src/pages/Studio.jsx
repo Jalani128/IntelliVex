@@ -78,7 +78,7 @@ function VisionMission({ items }) {
   return (
     <section className="container-studio mt-[46px] grid gap-[57px] gap-y-6 md:grid-cols-2">
       {items.map((item, i) => (
-        <div key={item.title} data-reveal style={{ '--reveal-delay': `${i * 120}ms` }} className="glass-card glass-card-cyan rounded-[8px] px-8 py-8 sm:px-[57px] sm:pt-10 sm:pb-11">
+        <div key={item.title} data-reveal="pop" style={{ '--reveal-delay': `${i * 120}ms` }} className="glass-card glass-card-cyan rounded-[8px] px-8 py-8 sm:px-[57px] sm:pt-10 sm:pb-11">
           <h2 className="font-display text-[28px] leading-[1.02] font-semibold tracking-[0.06em] sm:text-[36px]">{item.title}</h2>
           <p className="mt-4 font-lato text-[17px] leading-[1.4] sm:text-[20px]">{item.text}</p>
         </div>
@@ -108,7 +108,7 @@ function Stats({ stats }) {
 
 function TeamCard({ member, index }) {
   return (
-    <figure data-reveal style={{ '--reveal-delay': `${index * 80}ms` }} className="group relative h-[375px] w-[286px] shrink-0 snap-center sm:snap-start">
+    <figure data-reveal="pop" style={{ '--reveal-delay': `${index * 80}ms` }} className="group relative h-[375px] w-[286px] shrink-0 snap-center sm:snap-start">
       {/* Tilted glass plate (Figma "Rectangle 25"), drawn larger than the card for its glow. */}
       <img src={teamCard} alt="" aria-hidden className="pointer-events-none absolute top-[-7.44%] left-[-20.98%] h-[131.2%] w-[141.9%] max-w-none transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:-translate-y-2" />
       <div className="relative flex h-full flex-col items-center pt-[71px] transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:-translate-y-2">

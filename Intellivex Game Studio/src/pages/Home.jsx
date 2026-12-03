@@ -65,7 +65,7 @@ function PlatformsBar({ page }) {
       <ul className="container-studio grid grid-cols-2 gap-y-6 py-6 sm:grid-cols-3 lg:flex lg:justify-between lg:py-[22px]">
         {PLATFORMS.map((p, i) => (
           <li key={p.label} className="flex items-center lg:contents">
-            <div data-reveal style={{ '--reveal-delay': `${i * 70}ms` }} className="group flex flex-1 flex-col items-center gap-3 text-center">
+            <div data-reveal="pop" style={{ '--reveal-delay': `${i * 70}ms` }} className="group flex flex-1 flex-col items-center gap-3 text-center">
               <img src={page.image(`platform_${i}`, p.icon)} alt="" aria-hidden className="size-[50px] object-contain transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:-translate-y-1 group-hover:scale-110" />
               <span className="font-inter text-[15px] text-white sm:text-[18px]">{page.text(`platform_${i}_label`, p.label)}</span>
             </div>
@@ -111,7 +111,7 @@ function StudioIntro({ page }) {
         {/* Angled backdrop behind the card */}
         <img src={worldFrame} alt="" aria-hidden className="pointer-events-none absolute top-[49px] left-[-20px] hidden h-[563px] w-[990px] rotate-180 lg:block" />
 
-        <div data-reveal className="glass-card glass-card-cyan relative z-10 max-w-[610px] px-6 py-8 sm:px-[55px] sm:pt-[34px] sm:pb-[38px] lg:ml-[43px]">
+        <div data-reveal="left" className="glass-card glass-card-cyan relative z-10 max-w-[610px] px-6 py-8 sm:px-[55px] sm:pt-[34px] sm:pb-[38px] lg:ml-[43px]">
           <p className="font-display text-[14px] tracking-[0.14em] uppercase sm:text-[16px]">{page.text('intro_eyebrow', 'Featured Games')}</p>
           <h2 className="mt-2.5 font-display text-[28px] leading-[1.02] font-bold tracking-[0.06em] sm:text-[36px]">
             {page.text('intro_line_0', 'We Build')}<br />{page.text('intro_line_1', 'Extraordinary Worlds')}
@@ -152,7 +152,7 @@ function Expertise({ page }) {
       <SectionHeading eyebrow={page.text('expertise_eyebrow', 'Our Expertise')} title={page.text('expertise_title', 'From Concept to Complete Game')} />
       <ul className="mt-[62px] grid grid-cols-2 gap-[37px] gap-y-6 sm:grid-cols-3 lg:grid-cols-6 lg:gap-y-0">
         {EXPERTISE.map((item, i) => (
-          <li key={item.title.join(' ')} data-reveal style={{ '--reveal-delay': `${i * 70}ms` }} className="group relative aspect-[182/272] overflow-hidden rounded-[5px] border-[0.6px] border-cyan">
+          <li key={item.title.join(' ')} data-reveal="pop" style={{ '--reveal-delay': `${i * 70}ms` }} className="group relative aspect-[182/272] overflow-hidden rounded-[5px] border-[0.6px] border-cyan">
             <img
               src={page.image(`expertise_${i}`, item.image)}
               alt=""
@@ -204,7 +204,7 @@ function BehindTheScenes({ page }) {
 
         <div className="mt-10 grid gap-10 lg:mt-[63px] lg:grid-cols-[501px_1fr_303px] lg:gap-0">
           {/* Video card */}
-          <div data-reveal className="glass-card relative h-fit self-start px-4 py-5 sm:px-[10px] lg:mt-[24px]">
+          <div data-reveal="left" className="glass-card relative h-fit self-start px-4 py-5 sm:px-[10px] lg:mt-[24px]">
             <div className="flex items-center gap-1">
               <CarouselArrow direction="prev" onClick={() => go(-1)} />
               <button type="button" className="group relative flex-1 overflow-hidden rounded-[5px] border-[0.6px] border-cyan/60" aria-label="Play studio video">
@@ -219,7 +219,7 @@ function BehindTheScenes({ page }) {
           <img ref={car} src={page.image('behind_car', btsCar)} alt="" aria-hidden loading="lazy" className="hidden self-end lg:mb-[-80px] lg:ml-[-96px] lg:block lg:w-[504px] lg:max-w-none" />
 
           {/* Stats */}
-          <div data-reveal style={{ '--reveal-delay': '150ms' }} className="glass-card py-[42px] pr-4 pl-[43px] lg:h-[436px]">
+          <div data-reveal="right" style={{ '--reveal-delay': '150ms' }} className="glass-card py-[42px] pr-4 pl-[43px] lg:h-[436px]">
             <dl className="grid grid-cols-2 gap-x-6 gap-y-[39px] lg:grid-cols-1">
               {STATS.map((s, i) => (
                 <div key={s.label} className="flex flex-col-reverse">

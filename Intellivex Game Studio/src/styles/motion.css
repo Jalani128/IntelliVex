@@ -2,21 +2,36 @@
    the fades and drops the movement. */
 
 /* ---------- Scroll reveal (lib/reveal.js) ---------- */
+/* Variants: default rises (headings, forms); `pop` is for cards and lands with a small
+   bounce; `left`/`right` slide side panels in from their own side; `zoom` and `fade` for media. */
 .reveal-ready [data-reveal] {
   transition:
-    opacity 700ms var(--ease-out-soft) var(--reveal-delay, 0ms),
-    transform 700ms var(--ease-out-soft) var(--reveal-delay, 0ms);
+    opacity 800ms var(--ease-out-soft) var(--reveal-delay, 0ms),
+    transform 900ms var(--ease-out-soft) var(--reveal-delay, 0ms);
 }
-.reveal-ready [data-reveal]:not([data-revealed]) { opacity: 0; transform: translateY(24px); }
+.reveal-ready [data-reveal]:not([data-revealed]) { opacity: 0; transform: translateY(40px); }
 .reveal-ready [data-reveal='fade']:not([data-revealed]) { transform: none; }
-.reveal-ready [data-reveal='zoom']:not([data-revealed]) { transform: scale(0.96); }
+.reveal-ready [data-reveal='zoom']:not([data-revealed]) { transform: scale(0.9); }
+.reveal-ready [data-reveal='pop'] {
+  transition:
+    opacity 600ms ease var(--reveal-delay, 0ms),
+    transform 1100ms var(--ease-bounce) var(--reveal-delay, 0ms);
+}
+.reveal-ready [data-reveal='pop']:not([data-revealed]) { transform: translateY(64px) scale(0.9); }
+.reveal-ready [data-reveal='left'], .reveal-ready [data-reveal='right'] {
+  transition:
+    opacity 800ms ease var(--reveal-delay, 0ms),
+    transform 1100ms var(--ease-bounce-soft) var(--reveal-delay, 0ms);
+}
+.reveal-ready [data-reveal='left']:not([data-revealed]) { transform: translateX(-90px); }
+.reveal-ready [data-reveal='right']:not([data-revealed]) { transform: translateX(90px); }
 
-/* ---------- List cards already on screen (RevealItem): rise in with their stagger ---------- */
+/* ---------- List cards already on screen (RevealItem): pop in with their stagger ---------- */
 @keyframes card-enter {
-  from { opacity: 0; transform: translateY(20px); }
+  from { opacity: 0; transform: translateY(64px) scale(0.9); }
   to { opacity: 1; transform: none; }
 }
-.card-enter { animation: card-enter 550ms var(--ease-out-soft) var(--reveal-delay, 0ms) both; }
+.card-enter { animation: card-enter 1100ms var(--ease-bounce) var(--reveal-delay, 0ms) both; }
 
 /* ---------- Page change: the new page rises in ---------- */
 @keyframes page-enter {

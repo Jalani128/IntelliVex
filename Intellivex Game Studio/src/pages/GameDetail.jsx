@@ -33,7 +33,7 @@ export default function GameDetail() {
             />
           </div>
 
-          <aside data-reveal style={{ '--reveal-delay': '120ms' }} className="glass-card glass-card-cyan flex flex-col px-[47px] pt-[47px] pb-10" aria-label="Game stats">
+          <aside data-reveal="right" style={{ '--reveal-delay': '120ms' }} className="glass-card glass-card-cyan flex flex-col px-[47px] pt-[47px] pb-10" aria-label="Game stats">
             <PlatformIcons platforms={game.platforms} />
             <dl className="mt-[50px] space-y-[34px]">
               <div className="flex flex-col-reverse">

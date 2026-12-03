@@ -27,5 +27,5 @@ export default function RevealItem({ children, index = 0 }) {
     return () => { observer.disconnect(); node.classList.remove('card-reveal-pending') }
   }, [])
 
-  return <li ref={ref} className="card-reveal" style={{ '--reveal-delay': `${(index % 3) * 90}ms` }}>{children}</li>
+  return <li ref={ref} className="card-reveal" style={{ '--reveal-delay': `${(index % 4) * 110}ms` }}>{children}</li>
 }

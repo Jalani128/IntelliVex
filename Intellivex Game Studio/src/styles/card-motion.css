@@ -1,9 +1,9 @@
 ﻿/* Card motion stays optional and keeps all content visible without JavaScript. */
 @media (prefers-reduced-motion: no-preference) {
   .card-reveal {
-    transition: opacity 600ms ease var(--reveal-delay), transform 600ms var(--ease-out-soft) var(--reveal-delay);
+    transition: opacity 600ms ease var(--reveal-delay), transform 1100ms var(--ease-bounce) var(--reveal-delay);
   }
-  .card-reveal-pending { opacity: 0; transform: translateY(28px); }
+  .card-reveal-pending { opacity: 0; transform: translateY(64px) scale(0.9); }
   .card-reveal-pending:focus-within { opacity: 1; transform: none; }
   .animated-editorial-card {
     transition: transform 450ms var(--ease-out-soft), box-shadow 450ms ease, border-color 450ms ease;
