@@ -51,10 +51,10 @@ export default function News() {
       <PageBanner title="News" trail={[{ label: 'News' }]} />
 
       <section className="container-studio pt-[80px] pb-24 lg:pb-[97px]" aria-labelledby="news-title">
-        <p className="font-display text-[20px] tracking-[0.06em] text-cyan sm:text-[24px]">News and Articles</p>
-        <h2 id="news-title" className="mt-2 font-display text-[28px] leading-[1.02] font-semibold tracking-[0.06em] sm:text-[36px]">Latest News</h2>
+        <p data-reveal className="font-display text-[20px] tracking-[0.06em] text-cyan sm:text-[24px]">News and Articles</p>
+        <h2 id="news-title" data-reveal style={{ '--reveal-delay': '90ms' }} className="mt-2 font-display text-[28px] leading-[1.02] font-semibold tracking-[0.06em] sm:text-[36px]">Latest News</h2>
 
-        <ul className="mt-10 grid gap-x-[22px] gap-y-[39px] md:grid-cols-2 lg:grid-cols-3">
+        <ul key={current} className="mt-10 grid gap-x-[22px] gap-y-[39px] md:grid-cols-2 lg:grid-cols-3">
           {shown.map((item, i) => <RevealItem key={item.slug} index={i}><ArticleCard item={item} /></RevealItem>)}
         </ul>
         {!shown.length && <p className="mt-10 text-mist">No news articles yet.</p>}

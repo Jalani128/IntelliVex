@@ -6,6 +6,7 @@ import { useStudioProfile } from '../hooks/useStudioProfile'
 import teamCard from '../assets/studio/team-card.jpg'
 import stars from '../assets/studio/stars.svg'
 import PageLoader from '../components/PageLoader'
+import { CountUp } from '../lib/motion'
 
 export default function Studio() {
   const profile = useStudioProfile()
@@ -28,8 +29,8 @@ export default function Studio() {
 function Heading({ eyebrow, children, center = false, id }) {
   return (
     <div className={center ? 'text-center' : ''}>
-      <p className="font-display text-[18px] tracking-[0.06em] text-cyan sm:text-[20px]">{eyebrow}</p>
-      <h2 id={id} className="mt-2 font-display text-[28px] leading-[1.02] font-semibold tracking-[0.06em] sm:text-[36px]">{children}</h2>
+      <p data-reveal className="font-display text-[18px] tracking-[0.06em] text-cyan sm:text-[20px]">{eyebrow}</p>
+      <h2 id={id} data-reveal style={{ '--reveal-delay': '90ms' }} className="mt-2 font-display text-[28px] leading-[1.02] font-semibold tracking-[0.06em] sm:text-[36px]">{children}</h2>
     </div>
   )
 }
@@ -62,6 +63,7 @@ function About({ about }) {
         <p className="font-lato text-[17px] leading-[1.4] sm:text-[20px]">{about.text}</p>
       </div>
       <img
+        data-reveal="zoom"
         src={about.photo}
         alt="A player at a gaming desk with two curved monitors"
         className="mt-10 aspect-[1269/736] w-full rounded-[8px] border border-cyan object-cover lg:mt-[53px]"
@@ -75,8 +77,8 @@ function About({ about }) {
 function VisionMission({ items }) {
   return (
     <section className="container-studio mt-[46px] grid gap-[57px] gap-y-6 md:grid-cols-2">
-      {items.map((item) => (
-        <div key={item.title} className="glass-card glass-card-cyan rounded-[8px] px-8 py-8 sm:px-[57px] sm:pt-10 sm:pb-11">
+      {items.map((item, i) => (
+        <div key={item.title} data-reveal="pop" style={{ '--reveal-delay': `${i * 120}ms` }} className="glass-card glass-card-cyan rounded-[8px] px-8 py-8 sm:px-[57px] sm:pt-10 sm:pb-11">
           <h2 className="font-display text-[28px] leading-[1.02] font-semibold tracking-[0.06em] sm:text-[36px]">{item.title}</h2>
           <p className="mt-4 font-lato text-[17px] leading-[1.4] sm:text-[20px]">{item.text}</p>
         </div>
@@ -94,7 +96,7 @@ function Stats({ stats }) {
         {stats.map((s) => (
           <div key={s.label} className="flex flex-col-reverse">
             <dt className="mt-1 font-display text-[16px] font-medium sm:text-[20px]">{s.label}</dt>
-            <dd className="text-stat font-display text-[36px] leading-[1.1] font-bold sm:text-[48px]">{s.value}</dd>
+            <dd className="text-stat font-display text-[36px] leading-[1.1] font-bold sm:text-[48px]"><CountUp value={s.value} /></dd>
           </div>
         ))}
       </dl>
@@ -104,13 +106,18 @@ function Stats({ stats }) {
 
 /* ---------- Team ---------- */
 
-function TeamCard({ member }) {
+function TeamCard({ member, index }) {
   return (
-    <figure className="group relative h-[375px] w-[286px] shrink-0 snap-center sm:snap-start">
+    <figure data-reveal="pop" style={{ '--reveal-delay': `${index * 80}ms` }} className="group relative h-[375px] w-[286px] shrink-0 snap-center sm:snap-start">
       {/* Tilted glass plate (Figma "Rectangle 25"), drawn larger than the card for its glow. */}
       <img src={teamCard} alt="" aria-hidden className="pointer-events-none absolute top-[-7.44%] left-[-20.98%] h-[131.2%] w-[141.9%] max-w-none transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:-translate-y-2" />
       <div className="relative flex h-full flex-col items-center pt-[71px] transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:-translate-y-2">
-        <div className="rounded-full border border-cyan p-0.5">
+        <div className="relative isolate rounded-full border border-cyan p-0.5">
+          {/* Neon ring that spins around the photo on hover */}
+          <span
+            aria-hidden
+            className="absolute -inset-[5px] -z-10 rounded-full bg-[conic-gradient(from_0deg,transparent_0deg,#07f9fb_90deg,transparent_180deg,#0369fa_270deg,transparent_360deg)] opacity-0 blur-[2px] transition-opacity duration-500 group-hover:animate-[spin_3s_linear_infinite] group-hover:opacity-100 motion-reduce:group-hover:animate-none"
+          />
           {member.photo ? <img src={member.photo} alt="" loading="lazy" className="size-[139px] rounded-full object-cover" /> : <div aria-hidden className="grid size-[139px] place-items-center rounded-full bg-blue/20 font-display text-4xl text-cyan">{member.name?.slice(0, 1)}</div>}
         </div>
         <figcaption className="mt-[43px] text-center">
@@ -136,7 +143,7 @@ function Team({ members, eyebrow, title }) {
         ref={track}
         className={`-mx-4 mt-[63px] flex snap-x snap-mandatory gap-[35px] overflow-x-auto px-[calc(50%-143px)] sm:scroll-px-[76px] sm:px-[76px] pt-8 pb-16 [scrollbar-width:none] ${members.length <= 4 ? 'min-[1360px]:mx-0 min-[1360px]:justify-between min-[1360px]:overflow-visible min-[1360px]:px-[13px]' : ''}`}
       >
-        {members.map((member, i) => <TeamCard key={member.id ?? i} member={member} />)}
+        {members.map((member, i) => <TeamCard key={member.id ?? i} member={member} index={i} />)}
       </div>
       {/* Four cards (with their tilted plates) only fit side by side from ~1360px; below that the row scrolls. */}
       <div className={`mt-2 flex justify-center gap-4 ${members.length <= 4 ? 'min-[1360px]:hidden' : ''}`}>
@@ -156,7 +163,7 @@ function TestimonialCard({ item, rel, still }) {
     <figure
       aria-hidden={active ? undefined : true}
       className={`flex min-h-[206px] w-[var(--w)] shrink-0 flex-col justify-between rounded-[6px] border bg-[linear-gradient(180deg,rgba(7,249,251,0.06),rgba(1,5,32,0.6))] px-[25px] py-[27px] ${
-        still ? '' : 'transition-[opacity,transform,border-color,box-shadow] duration-700 ease-[var(--ease-out-soft)]'
+        still ? '' : 'transition-[opacity,transform,scale,border-color,box-shadow] duration-700 ease-[var(--ease-out-soft)]'
       } ${
         active
           ? 'border-cyan/70 shadow-[0_0_60px_rgba(7,249,251,0.12),inset_0_0_40px_rgba(7,249,251,0.08)]'

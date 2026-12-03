@@ -65,11 +65,11 @@ export default function Careers() {
       <PageBanner title="Careers" trail={[{ label: 'Careers' }]} />
 
       <section className="container-studio pt-[66px] pb-24 lg:pb-[97px]" aria-labelledby="jobs-title">
-        <p className="font-display text-[20px] tracking-[0.06em] text-cyan sm:text-[24px]">Open Roles</p>
-        <h2 id="jobs-title" className="mt-2 font-display text-[28px] leading-[1.02] font-semibold tracking-[0.06em] sm:text-[36px]">Now Hiring</h2>
+        <p data-reveal className="font-display text-[20px] tracking-[0.06em] text-cyan sm:text-[24px]">Open Roles</p>
+        <h2 id="jobs-title" data-reveal style={{ '--reveal-delay': '90ms' }} className="mt-2 font-display text-[28px] leading-[1.02] font-semibold tracking-[0.06em] sm:text-[36px]">Now Hiring</h2>
 
         {/* Filters apply as you type or tap; the URL keeps them so results can be shared. */}
-        <form onSubmit={(e) => e.preventDefault()} role="search" className="glass-card glass-card-cyan mt-[50px] p-4 sm:p-6">
+        <form data-reveal style={{ '--reveal-delay': '150ms' }} onSubmit={(e) => e.preventDefault()} role="search" className="glass-card glass-card-cyan mt-[50px] p-4 sm:p-6">
           <label className="relative block">
             <span className="sr-only">Search roles</span>
             <img src={searchIcon} alt="" aria-hidden className="pointer-events-none absolute top-1/2 left-[22px] size-5 -translate-y-1/2" />
@@ -102,7 +102,7 @@ export default function Careers() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => update({ category: chip.value, page: 1 })}
-                    className={`inline-flex h-10 items-center gap-2 rounded-full border px-4 font-display text-[14px] font-medium tracking-[0.04em] transition-colors duration-300 ${
+                    className={`inline-flex h-10 items-center gap-2 rounded-full border px-4 font-display text-[14px] font-medium tracking-[0.04em] transition-[color,background-color,border-color,scale] duration-300 active:scale-95 active:duration-150 ${
                       active
                         ? 'border-blue bg-blue text-white shadow-[0_0_24px_0_rgba(3,105,250,0.5)]'
                         : 'border-[#096363] bg-[#0d233a] text-white/80 hover:border-cyan hover:text-white'
@@ -122,7 +122,7 @@ export default function Careers() {
 
         <div aria-live="polite">
           {shown.length ? (
-            <ul className="mt-[49px] grid gap-x-[25px] gap-y-[30px] md:grid-cols-2 lg:grid-cols-3">
+            <ul key={`${category}-${current}`} className="mt-[49px] grid gap-x-[25px] gap-y-[30px] md:grid-cols-2 lg:grid-cols-3">
               {shown.map((job, i) => <RevealItem key={job.slug} index={i}><JobCard job={job} /></RevealItem>)}
             </ul>
           ) : (

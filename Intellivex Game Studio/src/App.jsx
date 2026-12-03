@@ -25,11 +25,14 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  const { pathname } = useLocation()
   return (
     <>
       <ScrollToTop />
       <Header />
-      <main className="pt-[79px]">
+      {/* Keyed by path so each new page plays the page-enter animation (styles/motion.css);
+          overflow-x-clip keeps sideways scroll reveals from widening the page on mobile. */}
+      <main key={pathname} className="page-enter overflow-x-clip pt-[79px]">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/games" element={<Games />} />

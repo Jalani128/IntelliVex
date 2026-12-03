@@ -3,7 +3,7 @@ function PageButton({ children, active, ...props }) {
     <button
       type="button"
       aria-current={active ? 'page' : undefined}
-      className={`grid size-10 place-items-center rounded-full border font-lato text-[19.5px] transition-colors duration-300 disabled:opacity-40 ${
+      className={`grid size-10 place-items-center rounded-full border font-lato text-[19.5px] transition-[color,background-color,border-color,scale] duration-300 enabled:active:scale-90 enabled:active:duration-150 disabled:opacity-40 ${
         active ? 'border-blue bg-blue text-white shadow-[0_0_20px_rgba(3,105,250,0.6)]' : 'border-[#647978] text-[#647978] hover:border-cyan hover:text-cyan'
       }`}
       {...props}

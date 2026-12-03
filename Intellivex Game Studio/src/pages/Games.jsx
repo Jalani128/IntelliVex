@@ -11,7 +11,7 @@ import PageLoader from '../components/PageLoader'
 const DEFAULT_CATEGORY = 'mobile'
 
 /* Category rows: the selected one is the glowing blue button, the rest a blue gradient (Figma 564:398–407). */
-const ROW = 'flex h-[49px] w-full shrink-0 items-center gap-4 rounded-[10px] px-[18px] text-left font-inter text-[16px] leading-[0.95] whitespace-nowrap transition-[filter,box-shadow] duration-300 sm:text-[18px] lg:whitespace-normal'
+const ROW = 'flex h-[49px] w-full shrink-0 items-center gap-4 rounded-[10px] px-[18px] text-left font-inter text-[16px] leading-[0.95] whitespace-nowrap transition-[filter,box-shadow,scale] duration-300 active:scale-[0.97] active:duration-150 sm:text-[18px] lg:whitespace-normal'
 const ROW_IDLE = 'bg-[linear-gradient(172.7deg,#1053a8_3.3%,#04174f_93.5%)] hover:brightness-125'
 const ROW_ACTIVE = 'bg-blue shadow-[0_0_60px_0_rgba(3,105,250,0.7),inset_0_-3.3px_1.7px_rgba(0,0,0,0.25),inset_0_1.7px_0.8px_rgba(255,255,255,0.25)]'
 
@@ -31,7 +31,7 @@ export default function Games() {
 
       <section className="container-studio grid gap-10 pt-[34px] pb-24 lg:grid-cols-[296px_1fr] lg:gap-[31px] lg:pb-[97px]">
         {/* Categories */}
-        <aside className="glass-card glass-card-cyan h-fit min-w-0 p-4 lg:px-[18px] lg:pt-[22px] lg:pb-[21px]">
+        <aside data-reveal="left" className="glass-card glass-card-cyan h-fit min-w-0 p-4 lg:px-[18px] lg:pt-[22px] lg:pb-[21px]">
           <h2 className="px-0.5 font-inter text-[20px]">Categories</h2>
           <ul className="mt-3.5 flex gap-3 overflow-x-auto pb-1 [scrollbar-width:none] lg:flex-col lg:overflow-visible lg:pb-0">
             {GAME_CATEGORIES.map((c) => {
@@ -52,7 +52,7 @@ export default function Games() {
         <div aria-live="polite">
           <h2 className="sr-only">{activeLabel}</h2>
           {games.length ? (
-            <ul className="grid gap-x-[31px] gap-y-12 pb-10 sm:grid-cols-2 sm:gap-y-[74px] xl:grid-cols-3">
+            <ul key={active} className="grid gap-x-[31px] gap-y-12 pb-10 sm:grid-cols-2 sm:gap-y-[74px] xl:grid-cols-3">
               {games.map((game, i) => (
                 <RevealItem key={game.slug} index={i}><GameCard game={game} /></RevealItem>
               ))}

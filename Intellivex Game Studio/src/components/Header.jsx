@@ -20,18 +20,36 @@ export default function Header() {
   const { pathname } = useLocation()
   useEffect(() => setOpen(false), [pathname])
 
+  // Past the top the bar turns solid with a shadow so it separates from the content under it.
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+  const solid = scrolled || open
+
   const linkClass = ({ isActive }) =>
     `relative py-1 transition-colors duration-300 ${isActive ? 'text-cyan-nav' : 'text-white hover:text-cyan-nav'}`
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-ink/80 backdrop-blur-[20px]">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 backdrop-blur-[20px] transition-[background-color,box-shadow] duration-300 ease-[var(--ease-out-soft)] ${
+        solid ? 'bg-ink/90 shadow-[0_12px_32px_rgba(0,0,0,0.45)]' : 'bg-ink/55'
+      }`}
+    >
       <div className="container-studio flex h-[76px] items-center justify-between gap-6">
         <Link to="/" aria-label="IntelliVex Studios home" className="shrink-0">
-          <img src={logo} alt="IntelliVex Studios" className="h-[52px] w-auto lg:h-[68px]" />
+          <img
+            src={logo}
+            alt="IntelliVex Studios"
+            className={`h-[52px] w-auto origin-left transition-[scale] duration-300 ease-[var(--ease-out-soft)] motion-reduce:transition-none lg:h-[68px] ${scrolled ? 'scale-[0.88]' : ''}`}
+          />
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-[30px] font-display text-[15px] font-semibold">
+          <ul className="flex items-center gap-[30px] font-display text-[18px] font-semibold">
             {NAV.map((item) => (
               <li key={item.to}>
                 <NavLink to={item.to} end={item.to === '/'} className={linkClass}>
@@ -78,7 +96,7 @@ export default function Header() {
         aria-label="Main"
         className={`grid overflow-hidden transition-[grid-template-rows] duration-300 ease-[var(--ease-out-soft)] lg:hidden ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
       >
-        <ul className="container-studio max-h-[calc(100dvh-79px)] min-h-0 overflow-y-auto font-display text-[17px] font-semibold">
+        <ul className="container-studio max-h-[calc(100dvh-79px)] min-h-0 overflow-y-auto font-display text-[19px] font-semibold">
           {NAV.map((item) => (
             <li key={item.to} className="border-t border-white/10">
               <NavLink to={item.to} end={item.to === '/'} className={linkClass} tabIndex={open ? 0 : -1}>
