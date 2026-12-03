@@ -6,8 +6,8 @@ import { useStudioGames } from '../hooks/useStudioGames'
 import { useStudioHome } from '../hooks/useStudioHome'
 import { useStudioNews } from '../hooks/useStudioNews'
 import CtaBanner from '../components/CtaBanner'
-import GameCard from '../components/GameCard'
-import DealList from '../components/DealList'
+import CarouselArrow from '../components/CarouselArrow'
+import GameCarousel from '../components/GameCarousel'
 import HeroSlider from '../components/HeroSlider'
 import Partners from '../components/Partners'
 import SectionHeading from '../components/SectionHeading'
@@ -25,22 +25,29 @@ import btsBg from '../assets/home/bts-bg.jpg'
 import btsVideo from '../assets/home/bts-video.jpg'
 import btsCar from '../assets/home/bts-car.png'
 import play from '../assets/home/play.png'
-import navBase from '../assets/home/nav-base.png'
-import navArrow from '../assets/home/nav-arrow.svg'
 import readMoreArrow from '../assets/home/read-more-arrow.png'
 import { CountUp, useParallax } from '../lib/motion'
 
 export default function Home() {
   const page = useStudioHome()
-  const { loading: gamesLoading } = useStudioGames()
+  const { games, loading: gamesLoading } = useStudioGames()
   const { loading: newsLoading } = useStudioNews()
-  const slides = HERO_SLIDES.map((slide, i) => ({
-    ...slide,
-    image: page.image(`hero_${i}`, slide.image),
-    eyebrow: page.text(`hero_${i}_eyebrow`, slide.eyebrow),
-    lines: slide.lines.map((line, n) => page.text(`hero_${i}_line_${n}`, line)),
-    text: page.text(`hero_${i}_text`, slide.text),
-  }))
+  const slides = HERO_SLIDES.flatMap((slide, i) => {
+    if (!slide.game) {
+      return [{
+        ...slide,
+        image: page.image(`hero_${i}`, slide.image),
+        eyebrow: page.text(`hero_${i}_eyebrow`, slide.eyebrow),
+        lines: slide.lines.map((line, n) => page.text(`hero_${i}_line_${n}`, line)),
+        text: page.text(`hero_${i}_text`, slide.text),
+      }]
+    }
+    // A game slide speaks for its game: genre, title and the description's first sentence.
+    const game = games.find((g) => g.slug === slide.game)
+    if (!game) return []
+    const firstSentence = game.description.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? game.description
+    return [{ ...slide, eyebrow: game.genre, title: game.title, text: firstSentence, href: `/games/${game.slug}` }]
+  })
   if (page.loading || gamesLoading || newsLoading) return <PageLoader />
   return (
     <>
@@ -88,14 +95,12 @@ function PlatformsBar({ page }) {
 function FeaturedGames({ page }) {
   const { games } = useStudioGames()
   return (
-    <section id="featured-games" className="container-studio scroll-mt-24 pt-20 pb-28 lg:pt-[104px] lg:pb-[110px]">
-      <div className="flex flex-wrap items-end justify-between gap-6">
+    <section id="featured-games" className="scroll-mt-24 pt-20 pb-28 lg:pt-[104px] lg:pb-[110px]">
+      <div className="container-studio flex flex-wrap items-end justify-between gap-6">
         <SectionHeading eyebrow={page.text('games_eyebrow', 'Featured Games')} title={page.text('games_title', 'Bring Imagination to Life')} />
         <Button to="/games">{page.text('games_button', 'View all games')}</Button>
       </div>
-      <DealList className="mt-12 grid gap-x-[31px] gap-y-12 sm:grid-cols-2 sm:gap-y-20 lg:mt-[104px] lg:grid-cols-4">
-        {games.map((game) => <li key={game.slug}><GameCard game={game} /></li>)}
-      </DealList>
+      <GameCarousel games={games} />
     </section>
   )
 }
@@ -173,20 +178,6 @@ function Expertise({ page }) {
 
 /* ---------- Behind the scenes ---------- */
 
-function CarouselArrow({ direction, onClick }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label={direction === 'prev' ? 'Previous video' : 'Next video'}
-      className="relative grid size-[42px] place-items-center transition-transform duration-300 hover:scale-110"
-    >
-      <img src={navBase} alt="" aria-hidden className="absolute size-[35px] -rotate-45 opacity-90" />
-      <img src={navArrow} alt="" aria-hidden className={`relative h-[9.5px] w-2.5 ${direction === 'prev' ? 'rotate-180' : ''}`} />
-    </button>
-  )
-}
-
 function BehindTheScenes({ page }) {
   // One studio video for now; the arrows will page through more once the CMS supplies them.
   const [slide, setSlide] = useState(0)
@@ -205,12 +196,12 @@ function BehindTheScenes({ page }) {
           {/* Video card */}
           <div data-reveal="left" className="glass-card relative h-fit self-start px-4 py-5 sm:px-[10px] lg:mt-[24px]">
             <div className="flex items-center gap-1">
-              <CarouselArrow direction="prev" onClick={() => go(-1)} />
+              <CarouselArrow direction="prev" label="Previous video" onClick={() => go(-1)} />
               <button type="button" className="group relative flex-1 overflow-hidden rounded-[5px] border-[0.6px] border-cyan/60" aria-label="Play studio video">
                 <img src={videos[slide]} alt="Developers at work in the IntelliVex studio" loading="lazy" className="aspect-[383/231] w-full object-cover" />
                 <img src={play} alt="" aria-hidden className="absolute top-1/2 left-1/2 size-[50px] -translate-1/2 transition-transform duration-300 group-hover:scale-110" />
               </button>
-              <CarouselArrow direction="next" onClick={() => go(1)} />
+              <CarouselArrow direction="next" label="Next video" onClick={() => go(1)} />
             </div>
           </div>
 
