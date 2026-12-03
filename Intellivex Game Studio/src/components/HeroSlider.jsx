@@ -118,7 +118,7 @@ export default function HeroSlider({ slides, page }) {
                 <div className={ALIGN[slide.align]}>
                   <p style={enter(active, 0).style} className={`${enter(active, 0).className} font-display text-[14px] tracking-[0.14em] uppercase sm:text-[16px]`}>{slide.eyebrow}</p>
                   {i === 0 ? <h1 className="sr-only">IntelliVex Studios</h1> : null}
-                  <p className="mt-2 font-display text-[32px] leading-[1.02] font-extrabold tracking-[0.14em] uppercase sm:text-[42px]">
+                  <p className="hero-title mt-2 font-display text-[32px] leading-[1.02] font-extrabold tracking-[0.14em] uppercase sm:text-[42px]">
                     <span style={enter(active, 1).style} className={`${enter(active, 1).className} block`}>{slide.lines[0]}</span>
                     <span style={enter(active, 2).style} className={`${enter(active, 2).className} text-neon block`}>{slide.lines[1]}</span>
                     <span style={enter(active, 3).style} className={`${enter(active, 3).className} text-neon block`}>{slide.lines[2]}</span>
