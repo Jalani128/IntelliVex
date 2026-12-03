@@ -30,15 +30,24 @@ import { CountUp, useParallax } from '../lib/motion'
 
 export default function Home() {
   const page = useStudioHome()
-  const { loading: gamesLoading } = useStudioGames()
+  const { games, loading: gamesLoading } = useStudioGames()
   const { loading: newsLoading } = useStudioNews()
-  const slides = HERO_SLIDES.map((slide, i) => ({
-    ...slide,
-    image: page.image(`hero_${i}`, slide.image),
-    eyebrow: page.text(`hero_${i}_eyebrow`, slide.eyebrow),
-    lines: slide.lines.map((line, n) => page.text(`hero_${i}_line_${n}`, line)),
-    text: page.text(`hero_${i}_text`, slide.text),
-  }))
+  const slides = HERO_SLIDES.flatMap((slide, i) => {
+    if (!slide.game) {
+      return [{
+        ...slide,
+        image: page.image(`hero_${i}`, slide.image),
+        eyebrow: page.text(`hero_${i}_eyebrow`, slide.eyebrow),
+        lines: slide.lines.map((line, n) => page.text(`hero_${i}_line_${n}`, line)),
+        text: page.text(`hero_${i}_text`, slide.text),
+      }]
+    }
+    // A game slide speaks for its game: genre, title and the description's first sentence.
+    const game = games.find((g) => g.slug === slide.game)
+    if (!game) return []
+    const firstSentence = game.description.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? game.description
+    return [{ ...slide, eyebrow: game.genre, title: game.title, text: firstSentence, href: `/games/${game.slug}` }]
+  })
   if (page.loading || gamesLoading || newsLoading) return <PageLoader />
   return (
     <>

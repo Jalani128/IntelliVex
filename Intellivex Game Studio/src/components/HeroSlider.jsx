@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import Button from './Button'
 import { hasFinePointer, prefersReducedMotion } from '../lib/motion'
 
@@ -109,25 +110,34 @@ export default function HeroSlider({ slides, page }) {
                 }`}
               />
             </div>
-            {slide.characters && <CharacterStage characters={slide.characters} active={active} />}
+            {slide.characters && <CharacterStage characters={slide.characters} active={active} href={slide.href} />}
             {/* Keeps the copy readable on small screens, where it sits over the art. */}
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-transparent lg:hidden" />
 
-            <div className="relative flex h-full items-end pb-24 lg:items-center lg:pb-0">
+            {/* The copy layer spans the slide; only the copy itself takes clicks, so a character behind it can be clicked. */}
+            <div className="pointer-events-none relative flex h-full items-end pb-24 lg:items-center lg:pb-0">
               <div className="container-studio">
-                <div className={ALIGN[slide.align]}>
+                <div className={`pointer-events-auto ${ALIGN[slide.align]}`}>
                   <p style={enter(active, 0).style} className={`${enter(active, 0).className} font-display text-[14px] tracking-[0.14em] uppercase sm:text-[16px]`}>{slide.eyebrow}</p>
                   {i === 0 ? <h1 className="sr-only">IntelliVex Studios</h1> : null}
-                  <p className="hero-title mt-2 font-display text-[32px] leading-[1.02] font-extrabold tracking-[0.14em] uppercase sm:text-[42px]">
-                    <span style={enter(active, 1).style} className={`${enter(active, 1).className} block`}>{slide.lines[0]}</span>
-                    <span style={enter(active, 2).style} className={`${enter(active, 2).className} text-neon block`}>{slide.lines[1]}</span>
-                    <span style={enter(active, 3).style} className={`${enter(active, 3).className} text-neon block`}>{slide.lines[2]}</span>
-                  </p>
+                  {slide.title ? (
+                    <p className="hero-title mt-2 font-display text-[36px] leading-[1.02] font-extrabold tracking-[0.08em] uppercase sm:text-[52px]">
+                      <span style={enter(active, 1).style} className={`${enter(active, 1).className} text-neon block`}>{slide.title}</span>
+                    </p>
+                  ) : (
+                    <p className="hero-title mt-2 font-display text-[32px] leading-[1.02] font-extrabold tracking-[0.14em] uppercase sm:text-[42px]">
+                      <span style={enter(active, 1).style} className={`${enter(active, 1).className} block`}>{slide.lines[0]}</span>
+                      <span style={enter(active, 2).style} className={`${enter(active, 2).className} text-neon block`}>{slide.lines[1]}</span>
+                      <span style={enter(active, 3).style} className={`${enter(active, 3).className} text-neon block`}>{slide.lines[2]}</span>
+                    </p>
+                  )}
                   {slide.text && (
                     <p style={enter(active, 4).style} className={`${enter(active, 4).className} mt-4 max-w-[355px] font-display text-[15px] leading-[1.5] text-mist`}>{slide.text}</p>
                   )}
                   <div style={enter(active, 5).style} className={`${enter(active, 5).className} mt-6 flex gap-4 ${slide.align === 'center' ? 'flex-wrap' : 'flex-col items-start'}`}>
-                    <Button href="#featured-games">{page?.text('hero_demo_button', 'Watch demo') ?? 'Watch demo'}</Button>
+                    {slide.href
+                      ? <Button to={slide.href}>View game</Button>
+                      : <Button href="#featured-games">{page?.text('hero_demo_button', 'Watch demo') ?? 'Watch demo'}</Button>}
                     <Button to="/games">{page?.text('hero_games_button', 'Explore our games') ?? 'Explore our games'}</Button>
                   </div>
                 </div>
@@ -163,8 +173,10 @@ const OUT = 'duration-500 ease-[cubic-bezier(0.7,0,0.84,0)]'
 /**
  * Cutout characters over a slowly turning neon ring: each glides in from its side (450ms, then
  * 160ms apart) as its slide becomes active, bobs while shown, and drifts with the pointer by depth.
+ * With `href`, clicking a character opens its game (the copy's "View game" button is the
+ * keyboard and screen-reader route, so the character link stays out of the tab order).
  */
-function CharacterStage({ characters, active }) {
+function CharacterStage({ characters, active, href }) {
   return (
     <>
       <div aria-hidden className="absolute inset-0 hidden bg-gradient-to-r from-ink/70 via-ink/20 to-transparent lg:block" />
@@ -194,13 +206,15 @@ function CharacterStage({ characters, active }) {
                 <div data-depth={c.depth} className="relative h-full will-change-[translate]">
                   {/* Contact shadow: a soft gradient, not a filter, that tightens as the figure rises. */}
                   {c.ground && <span aria-hidden style={bob} className={`hero-shadow absolute -bottom-[3%] left-[12%] h-[7%] w-[76%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(0,0,0,0.6),transparent)] ${paused}`} />}
-                  <img
-                    src={c.src}
-                    alt=""
-                    decoding="async"
-                    style={bob}
-                    className={`hero-float relative ${c.box.width ? 'w-full' : 'h-full w-auto max-w-none'} ${paused}`}
-                  />
+                  <CharacterLink href={href} className={c.box.width ? 'w-full' : 'h-full'}>
+                    <img
+                      src={c.src}
+                      alt=""
+                      decoding="async"
+                      style={bob}
+                      className={`hero-float relative ${c.box.width ? 'w-full' : 'h-full w-auto max-w-none'} ${paused}`}
+                    />
+                  </CharacterLink>
                 </div>
               </div>
             </div>
@@ -208,5 +222,20 @@ function CharacterStage({ characters, active }) {
         })}
       </div>
     </>
+  )
+}
+
+/** Wraps a hero character in a link to its game; the character grows a little on hover. */
+function CharacterLink({ href, className, children }) {
+  if (!href) return children
+  return (
+    <Link
+      to={href}
+      tabIndex={-1}
+      draggable={false}
+      className={`pointer-events-auto relative block cursor-pointer transition-[scale] duration-500 ease-[var(--ease-out-soft)] hover:scale-[1.03] motion-reduce:transition-none ${className}`}
+    >
+      {children}
+    </Link>
   )
 }

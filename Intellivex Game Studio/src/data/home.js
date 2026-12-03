@@ -8,10 +8,10 @@ import heroSlide3 from '../assets/home/hero-slide-3.jpg'
 import warrior from '../assets/home/hero/warrior.webp'
 import robot from '../assets/home/hero/robot.webp'
 import barista from '../assets/home/hero/barista.webp'
-import farmer from '../assets/home/hero/farmer.webp'
 import taxi from '../assets/home/hero/taxi.webp'
 import bgShadowRealms from '../assets/home/hero/bg-shadow-realms.webp'
 import bgBaristaRush from '../assets/home/hero/bg-barista-rush.webp'
+import bgBuildVerse from '../assets/home/hero/bg-build-verse.webp'
 import bgMetroLife from '../assets/home/hero/bg-metro-life.webp'
 import catMobile from '../assets/home/cat-mobile.png'
 import catWeb from '../assets/home/cat-web.png'
@@ -44,31 +44,30 @@ const HERO_COPY = {
 
 /**
  * Hero slides; `align` places the copy where each artwork leaves room for it.
- * Character slides show their game art (pre-blurred and darkened) behind cutouts that slide in
- * from `from`; `box` places each cutout in the right-hand stage, `depth` scales its pointer drift,
- * `ground` adds a contact shadow under full-length figures and `float` sets the bob height in px.
+ * Game slides (`game` = its slug) take their genre, title and first sentence from that game and
+ * link to its page. Each shows the game's art (pre-blurred and darkened) behind its own character,
+ * which slides in from `from`; `box` places it in the right-hand stage, `depth` scales its pointer
+ * drift, `ground` adds a contact shadow under full-length figures and `float` sets the bob in px.
  */
 export const HERO_SLIDES = [
   { image: heroSlide1, align: 'right', ...HERO_COPY },
   { image: heroSlide2, align: 'left', ...HERO_COPY },
   { image: heroSlide3, align: 'center', ...HERO_COPY, text: null },
   {
-    image: bgShadowRealms, align: 'left', ...HERO_COPY,
-    characters: [
-      { src: robot, from: 'left', depth: 0.9, box: { left: '2%', bottom: '6%', height: '62%' } },
-      { src: warrior, from: 'right', depth: 1.6, ground: true, box: { right: '4%', bottom: '5%', height: '85%' } },
-    ],
+    game: 'shadow-realms', image: bgShadowRealms, align: 'left',
+    characters: [{ src: warrior, from: 'right', depth: 1.4, ground: true, box: { right: '24%', bottom: '5%', height: '85%' } }],
   },
   {
-    image: bgBaristaRush, align: 'left', ...HERO_COPY,
-    characters: [
-      { src: farmer, from: 'left', depth: 0.9, ground: true, box: { left: '8%', bottom: '4%', height: '78%' } },
-      { src: barista, from: 'right', depth: 1.6, box: { right: '2%', bottom: '0%', height: '92%' } },
-    ],
+    game: 'metro-life', image: bgMetroLife, align: 'left',
+    characters: [{ src: taxi, from: 'right', depth: 1.4, ground: true, float: 5, box: { right: '5%', bottom: '8%', width: '90%' } }],
   },
   {
-    image: bgMetroLife, align: 'left', ...HERO_COPY,
-    characters: [{ src: taxi, from: 'right', depth: 1.4, ground: true, float: 5, box: { right: '4%', bottom: '8%', width: '90%' } }],
+    game: 'build-verse', image: bgBuildVerse, align: 'left',
+    characters: [{ src: robot, from: 'right', depth: 1.4, box: { right: '27%', bottom: '0%', height: '80%' } }],
+  },
+  {
+    game: 'barista-rush', image: bgBaristaRush, align: 'left',
+    characters: [{ src: barista, from: 'right', depth: 1.4, box: { right: '29%', bottom: '0%', height: '92%' } }],
   },
 ]
 
